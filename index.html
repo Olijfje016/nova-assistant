@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.O.V.A. | Network Operations & Virtual Assistant</title>
+
+<style>
+:root {
+  --bg: #070d0b;
+  --panel: #101a16;
+  --panel2: #0b1410;
+  --accent: #39ff9c;
+  --accent-soft: #173c2b;
+  --text: #e2f5e9;
+  --muted: #82988a;
+  --border: #244333;
+}
+
+body[data-theme="blue"] {
+  --accent: #55baff;
+  --accent-soft: #17344d;
+  --border: #24465f;
+}
+
+body[data-theme="purple"] {
+  --accent: #c28aff;
+  --accent-soft: #38244f;
+  --border: #4a3264;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #12251b, var(--bg) 65%);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  padding: 22px;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px var(--accent);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1.5px;
+}
+
+.status {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.status::before {
+  content: "● ";
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 0 20px #0005;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 0 0 15px;
+}
+
+.stat {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.stat strong {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.commands {
+  margin-top: 25px;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.commands span {
+  color: var(--accent);
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 620px;
+}
+
+.chat {
+  flex: 1;
+  min-height: 400px;
+  max-height: 570px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.message {
+  margin-bottom: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message .sender {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.message.user .sender {
+  color: #8dbaff;
+}
+
+.message .content {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.message .time {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.typing {
+  color: var(--muted);
+  font-size: 11px;
+  min-height: 20px;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  padding: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+button {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  color: var(--accent);
+  padding: 0 19px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.3);
+}
+
+.footer {
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+@media(max-width: 750px) {
+  body {
+    padding: 12px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-panel {
+    min-height: 520px;
+  }
+
+  .chat {
+    min-height: 320px;
+  }
+}
+</style>
+</head>
+
+<body data-theme="green">
+
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">N.O.V.A.</div>
+
+    <div class="subtitle">
+      Network.Operations.Virtual.Assistant
+    </div>
+  </div>
+
+  <div class="status">SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+
+  <aside class="panel">
+    <h2>SYSTEM MONITOR</h2>
+
+    <div class="stat">
+      <small>SYSTEM TIME</small>
+      <strong id="clock">--:--:--</strong>
+    </div>
+
+    <div class="stat">
+      <small>MESSAGES</small>
+      <strong id="messageCount">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>OPERATOR</small>
+      <strong id="operatorDisplay">Guest</strong>
+    </div>
+
+    <div class="stat">
+      <small>LANGUAGE</small>
+      <strong id="languageDisplay">AUTO</strong>
+    </div>
+
+    <div class="stat">
+      <small>THEME</small>
+      <strong id="themeDisplay">GREEN</strong>
+    </div>
+
+    <div class="commands">
+      <h2>COMMAND LIBRARY</h2>
+
+      <span>/help</span> — Commands<br>
+      <span>/status</span> — System status<br>
+      <span>/memory</span> — Saved memory<br>
+      <span>/history</span> — Chat history<br>
+      <span>/last</span> — Last message<br>
+      <span>/name</span> — Operator name<br>
+      <span>/lang</span> — Language<br>
+      <span>/theme</span> — Theme<br>
+      <span>/mood</span> — Personality<br>
+      <span>/remember</span> — Save a note<br>
+      <span>/recall</span> — Recall notes<br>
+      <span>/clear</span> — Clear chat<br>
+      <span>/forget</span> — Reset memory
+    </div>
+  </aside>
+
+  <main class="panel chat-panel">
+
+    <h2>COMMUNICATION TERMINAL</h2>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="input-area">
+      <input
+        id="message"
+        type="text"
+        placeholder="Type a message or command..."
+        autocomplete="off"
+      >
+
+      <button id="sendButton">SEND</button>
+    </div>
+
+  </main>
+
+</div>
+
+<div class="footer">
+  N.O.V.A. SYSTEM • LOCAL BUILD • VERSION 1.4
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
